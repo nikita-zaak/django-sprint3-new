@@ -9,7 +9,6 @@ def index(request):
         category__is_published=True,
         pub_date__lte=timezone.now()
     ).select_related('category', 'location').order_by('-pub_date')[:5]
-    
     return render(request, 'blog/index.html', {'post_list': post_list})
 
 
@@ -35,7 +34,6 @@ def category_posts(request, category_slug):
         is_published=True,
         pub_date__lte=timezone.now()
     ).select_related('category', 'location').order_by('-pub_date')
-    
     return render(request, 'blog/category.html', {
         'category': category,
         'post_list': post_list
